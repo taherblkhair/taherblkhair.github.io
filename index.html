@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طاهر بالخير | Full Stack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident, a working developer showing shipped systems
+   IDEA: a product launch sheet — every project is shown as real screens
+   PICTURE: an overlapping stack of his own screens (desktop + phones) on deep green
+   COLOUR and TYPE: near-black ink fields with a faint code grid, electric blue + cyan accents; IBM Plex Sans Arabic for both languages
+   LAYOUT: green hero, then one band per project with a sideways gallery, then experience, skills, contact */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f7fb,#070b14);--card:light-dark(#ffffff,#0f1626);--ink:light-dark(#0b1222,#e4eaf5);
+--mute:light-dark(#55627a,#93a1bb);--line:light-dark(#dde3ee,#1e2a40);
+--pine:#0b1324;--pine2:#060b17;--coral:#2f7bff;--cyan:#22d3ee;--soft:light-dark(#e8effd,#131d33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+html[lang=ar] [lang=en],html[lang=en] [lang=ar]{display:none!important}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,42px);font-weight:700}
+h3{font-size:22px;font-weight:600}
+p{margin:0}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--pine2);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;text-decoration:none;margin-inline-end:auto}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;opacity:.85}
+.links a:hover{opacity:1;background:#ffffff14}
+.lang{background:#fff;color:var(--pine2);border:0;border-radius:999px;padding:0 16px;height:40px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.lang:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+@media(max-width:720px){.links{display:none}}
+/* hero */
+.hero{background:radial-gradient(900px 500px at 15% 30%,#2f7bff33,transparent 70%),radial-gradient(700px 400px at 90% 90%,#22d3ee22,transparent 70%),linear-gradient(#ffffff08 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/40px 40px,var(--pine);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tag{display:inline-block;background:#ffffff1a;border:1px solid #ffffff33;border-radius:999px;padding:4px 14px;font-size:14px;margin-bottom:18px}
+.hero h1{font-size:clamp(38px,5.4vw,64px);font-weight:700;line-height:1.05}
+.hero .role{font-size:clamp(18px,2vw,22px);margin-top:12px;color:var(--cyan)}
+.hero .sum{margin-top:20px;color:#cdd6e6;max-width:56ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-size:14px;padding:5px 12px;border-radius:8px;background:#2f7bff1f;border:1px solid #2f7bff66;color:#dbe7ff;direction:ltr}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.main{background:linear-gradient(135deg,#2f7bff,#1e5fe0);color:#fff;box-shadow:0 10px 30px -10px #2f7bffaa}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #ffffff55}
+.stack{position:relative;aspect-ratio:1.18;margin-block:8px}
+.stack img{position:absolute;border-radius:12px;box-shadow:0 30px 60px -20px #00000080,0 0 0 1px #ffffff20}
+.stack .s1{inset-inline-start:0;top:6%;width:84%}
+.stack .s2{inset-inline-end:0;bottom:0;width:26%;border-radius:18px}
+.stack .s3{inset-inline-start:6%;bottom:-2%;width:46%}
+@media(prefers-reduced-motion:no-preference){.stack img{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}.stack .s3{animation-delay:.15s}.stack .s2{animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+/* intro strip */
+.strip{background:var(--pine2);color:#b9c4d8;border-top:1px solid #ffffff12;padding:22px max(5vw,16px)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.strip b{display:block;color:var(--cyan);font-size:17px}
+.strip span{font-size:14px}
+@media(max-width:760px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* projects */
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head p{color:var(--mute);max-width:60ch}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,36px);margin-bottom:28px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:900px){.proj{grid-template-columns:1fr}}
+.num{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px #22d3ee33}
+.proj .lead{color:var(--mute);margin-top:10px}
+.meta{display:grid;gap:6px;margin:18px 0;font-size:15px}
+.meta div{display:flex;gap:8px;flex-wrap:wrap}
+.meta b{font-weight:600}
+.pill{font-size:13px;padding:3px 10px;border-radius:6px;background:var(--soft);color:var(--ink);direction:ltr}
+.feat{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.feat li{position:relative;padding-inline-start:22px;font-size:15.5px}
+.feat li::before{content:"";position:absolute;inset-inline-start:2px;top:.62em;width:9px;height:9px;border-radius:3px;background:linear-gradient(135deg,var(--coral),var(--cyan))}
+.gal{position:relative}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.shot{flex:0 0 88%;scroll-snap-align:start;margin:0;cursor:zoom-in}
+.shot.tall{flex-basis:42%}
+.shot img{width:100%;height:340px;object-fit:cover;object-position:top;border-radius:12px;border:1px solid var(--line);background:var(--soft)}
+.shot.tall img{object-fit:contain;background:#262626}
+.shot figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+@media(max-width:600px){.shot img{height:240px}.shot.tall{flex-basis:70%}}
+.navs{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.navs button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+html[dir=rtl] .navs .p,html[dir=ltr] .navs .n{order:0}
+/* experience */
+.alt{background:var(--soft)}
+.tl{display:grid;gap:16px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px}
+@media(max-width:760px){.job{grid-template-columns:1fr}}
+.job .co{font-weight:700;font-size:19px;direction:ltr;text-align:start}
+.job .ti{color:var(--coral);font-weight:600;margin-top:4px}
+.job ul{margin:0;padding-inline-start:18px;display:grid;gap:6px;font-size:15.5px}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.skills{grid-template-columns:1fr}}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.sk h3{font-size:17px;margin-bottom:12px}
+.sk .pills{display:flex;flex-wrap:wrap;gap:6px}
+.edu{margin-top:28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.edu b{font-size:18px}
+/* contact */
+.contact{background:radial-gradient(800px 400px at 80% 20%,#2f7bff2e,transparent 70%),var(--pine);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+.contact p{color:#c3cde0;margin-top:12px}
+.cards{display:grid;gap:12px}
+.cc{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ffffff12;border:1px solid #ffffff2b;border-radius:14px;padding:14px 18px}
+.cc small{display:block;color:#93a1bb;font-size:13px}
+.cc a{direction:ltr;unicode-bidi:isolate;font-weight:600;font-size:17px;text-decoration:none;word-break:break-all}
+.copy{flex:none;background:#fff;color:var(--pine2);border:0;border-radius:8px;min-height:40px;padding:0 14px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+footer{background:var(--pine2);color:#7f8da8;text-align:center;font-size:14px;padding:22px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:#000000e0;display:none;align-items:center;justify-content:center;padding:16px}
+.lb.on{display:flex}
+.lb img{max-width:min(1400px,100%);max-height:88vh;border-radius:10px}
+.lb button{position:absolute;top:14px;inset-inline-end:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#000;font-size:22px;cursor:pointer}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><span lang="ar">طاهر بالخير</span><span lang="en">Taher Belkhair</span></a>
+  <div class="links">
+    <a href="#projects"><span lang="ar">المشاريع</span><span lang="en">Projects</span></a>
+    <a href="#experience"><span lang="ar">الخبرات</span><span lang="en">Experience</span></a>
+    <a href="#skills"><span lang="ar">المهارات</span><span lang="en">Skills</span></a>
+    <a href="#contact"><span lang="ar">تواصل</span><span lang="en">Contact</span></a>
+  </div>
+  <button class="lang" id="lang" type="button">English</button>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <span class="tag"><span lang="ar">طرابلس، ليبيا · متاح للعمل</span><span lang="en">Tripoli, Libya · Open to work</span></span>
+    <h1><span lang="ar">طاهر المهدي بالخير</span><span lang="en">Taher Almahdi Belkhair</span></h1>
+    <p class="role"><span lang="ar">مطور ويب متكامل (Full Stack Developer)</span><span lang="en">Full Stack Web Developer</span></p>
+    <p class="sum"><span lang="ar">أبني أنظمة أعمال كاملة من الفكرة حتى النشر: متاجر إلكترونية، ونقاط بيع، وأنظمة ERP، ومنصات تدريب. أصمم قاعدة البيانات والـ APIs والصلاحيات، وأبني واجهات عربية سريعة ومتجاوبة يستخدمها الناس يومياً.</span><span lang="en">I build complete business systems from idea to deployment: e‑commerce, point of sale, ERP and training platforms. I design the database, APIs and permissions, and ship fast, responsive Arabic-first interfaces that people use every day.</span></p>
+    <div class="chips"><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">MySQL</span><span class="chip">Laravel</span><span class="chip">REST APIs</span></div>
+    <div class="cta">
+      <a class="btn main" href="#projects"><span lang="ar">شاهد المشاريع</span><span lang="en">See the projects</span></a>
+      <a class="btn ghost" href="#contact"><span lang="ar">تواصل معي</span><span lang="en">Get in touch</span></a>
+    </div>
+  </div>
+  <div class="stack" aria-hidden="true">
+    <img class="s1" src="img/karam-dashboard.jpg" alt="">
+    <img class="s3" src="img/assas-expense.jpg" alt="">
+    <img class="s2" src="img/trainer-home.jpg" alt="">
+  </div>
+</div></header>
+
+<section class="strip"><div class="wrap">
+  <div><b><span lang="ar">4 أنظمة كاملة</span><span lang="en">4 complete systems</span></b><span lang="ar">متجر، ERP، SaaS، منصة تدريب</span><span lang="en">Store, ERP, SaaS, training</span></div>
+  <div><b><span lang="ar">Full Stack</span><span lang="en">Full stack</span></b><span lang="ar">واجهات وخدمات خلفية وقواعد بيانات</span><span lang="en">Frontend, backend and data</span></div>
+  <div><b><span lang="ar">تكامل الأنظمة</span><span lang="en">Integrations</span></b><span lang="ar">شحن، صلاحيات، تقارير، تصدير</span><span lang="en">Shipping, roles, reports, export</span></div>
+  <div><b><span lang="ar">فهم للأعمال</span><span lang="en">Business sense</span></b><span lang="ar">خبرة في تحليل العمليات وERPNext</span><span lang="en">Process analysis and ERPNext</span></div>
+</div></section>
+
+<main>
+<section class="band" id="projects"><div class="wrap">
+  <div class="sec-head">
+    <h2><span lang="ar">مشاريع مختارة</span><span lang="en">Selected projects</span></h2>
+    <p><span lang="ar">لقطات حقيقية من أنظمة بنيتها. اضغط على أي صورة لتكبيرها.</span><span lang="en">Real screens from systems I built. Click any image to enlarge it.</span></p>
+  </div>
+  <div id="list"></div>
+</div></section>
+
+<section class="band alt" id="experience"><div class="wrap">
+  <div class="sec-head"><h2><span lang="ar">الخبرات المهنية</span><span lang="en">Experience</span></h2></div>
+  <div class="tl">
+    <div class="job"><div><div class="co">Almustashar Digital</div><div class="ti"><span lang="ar">مطور ويب متكامل · طرابلس</span><span lang="en">Full Stack Developer · Tripoli</span></div></div>
+      <ul lang="ar"><li>تطوير تطبيقات ويب متكاملة وبناء RESTful APIs بـ Node.js وExpress وواجهات React.</li><li>تطوير الخدمات الخلفية لمنصة إدارة التدريب: الصلاحيات، والدورات، والطلاب، والشهادات، والمعاملات المالية.</li><li>تطبيق المصادقة والتفويض والتحقق من البيانات، وإعداد النشر والتكامل المستمر.</li></ul>
+      <ul lang="en"><li>Built full stack web apps and RESTful APIs with Node.js, Express and React.</li><li>Backend for a training management platform: roles, courses, students, certificates and payments.</li><li>Implemented authentication, authorization and validation; set up deployment and CI/CD.</li></ul></div>
+    <div class="job"><div><div class="co">Vanex</div><div class="ti"><span lang="ar">مطور خلفي Laravel · خدمات لوجستية</span><span lang="en">Laravel Backend Developer · Logistics</span></div></div>
+      <ul lang="ar"><li>تطوير وصيانة النظام الداخلي لإدارة اللوجستيات ونظام الدعم الفني.</li><li>تصميم REST APIs واختبارها بـ Postman، وإدارة قواعد بيانات MySQL.</li></ul>
+      <ul lang="en"><li>Developed and maintained the internal logistics system and a support ticketing system.</li><li>Designed and tested REST APIs with Postman; managed MySQL databases.</li></ul></div>
+    <div class="job"><div><div class="co">EBKAR Technology</div><div class="ti"><span lang="ar">منفّذ أنظمة ERPNext</span><span lang="en">ERPNext Implementer</span></div></div>
+      <ul lang="ar"><li>تحليل العمليات التجارية للعملاء وتخصيص مسارات العمل داخل ERPNext.</li><li>تنفيذ أنظمة ERP لمركز طرابلس الطبي، ومتجر الليبي، وشركة الربيع للسجاد.</li></ul>
+      <ul lang="en"><li>Analysed client business processes and customised ERPNext workflows.</li><li>Delivered ERP implementations for Tripoli Medical Center, Al-Libi Store and Al-Rabea Carpets.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <div class="sec-head"><h2><span lang="ar">المهارات التقنية</span><span lang="en">Skills</span></h2></div>
+  <div class="skills" id="skl"></div>
+  <div class="edu">
+    <div><b><span lang="ar">بكالوريوس تقنية المعلومات (تقنيات الإنترنت)</span><span lang="en">BSc Information Technology (Internet Technologies)</span></b>
+    <p style="color:var(--mute)"><span lang="ar">كلية تقنية المعلومات، جامعة طرابلس · 2024</span><span lang="en">Faculty of IT, University of Tripoli · 2024</span></p></div>
+  </div>
+</div></section>
+</main>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2><span lang="ar">لنبنِ شيئاً معاً</span><span lang="en">Let’s build something together</span></h2>
+    <p><span lang="ar">يسعدني الحديث عن أي دور أو مشروع. أسرع طريقة للتواصل هي البريد أو الهاتف.</span><span lang="en">Happy to talk about any role or project. Email or phone is the fastest way to reach me.</span></p>
+  </div>
+  <div class="cards">
+    <div class="cc"><div><small><span lang="ar">البريد الإلكتروني</span><span lang="en">Email</span></small><a href="mailto:taherblkhair99@gmail.com">taherblkhair99@gmail.com</a></div><button class="copy" type="button" data-v="taherblkhair99@gmail.com"><span lang="ar">نسخ</span><span lang="en">Copy</span></button></div>
+    <div class="cc"><div><small><span lang="ar">الهاتف</span><span lang="en">Phone</span></small><a href="tel:+218945270764">+218 94 527 0764</a></div><button class="copy" type="button" data-v="+218945270764"><span lang="ar">نسخ</span><span lang="en">Copy</span></button></div>
+    <div class="cc"><div><small><span lang="ar">هاتف آخر</span><span lang="en">Alt. phone</span></small><a href="tel:+218910701040">+218 91 070 1040</a></div><button class="copy" type="button" data-v="+218910701040"><span lang="ar">نسخ</span><span lang="en">Copy</span></button></div>
+  </div>
+</div></section>
+<footer><span lang="ar">© 2026 طاهر بالخير</span><span lang="en">© 2026 Taher Belkhair</span></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true"><button type="button" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""></div>
+
+<script>
+{
+const P=[
+ {id:'karam',ar:'متجر كرم: متجر إلكتروني ونقطة بيع ولوحة تحكم',en:'Karam Store: e‑commerce, POS and admin',
+  lar:'نظام بيع متكامل لمتجر حقائب: واجهة متجر للعملاء، ونقطة بيع للموظفين، ولوحة تحكم لإدارة كل شيء من المخزون حتى الشحن.',
+  len:'A complete retail system for a bag store: a customer storefront, a point of sale for staff, and an admin panel that runs everything from stock to shipping.',
+  rar:'بنيته بالكامل وحدي (Full Stack)',ren:'Built entirely by me (full stack)',
+  stack:['React','Node.js','Express','REST API'],
+  far:['نقطة بيع تدعم المتغيرات (اللون والمقاس) وتعرض المخزون لكل نسخة','لصق ذكي لبيانات المستلم: يلصق الموظف الاسم والهاتف والعنوان دفعة واحدة فيملأ النظام الحقول تلقائياً','مسار حالات للطلب (جديد ← تأكيد ← تجهيز ← شحن ← تسليم) مع التسليم الجزئي والإلغاء','إنشاء بوليصة شحن مع شركة التوصيل وطباعة الفاتورة','حملات تخفيض مجدولة لها صفحة وبانر ورابط خاص','تقارير المبيعات والأرباح والمخزون مع التصفية والتصدير، وسعر توصيل حسب المدينة والدفع عند الاستلام'],
+  fen:['POS with product variants (colour and size) and stock per variant','Smart paste: staff paste name, phone and address in one go and the form fills itself','Order lifecycle (new → confirmed → preparing → shipped → delivered) with partial delivery and cancellation','Courier waybill creation and invoice printing','Scheduled discount campaigns with their own page, banner and link','Sales, profit and stock reports with filters and export; delivery fee by city and cash on delivery'],
+  img:[['karam-dashboard.jpg','لوحة التحكم','Admin dashboard'],['karam-pos.jpg','نقطة البيع','Point of sale'],['karam-variants.jpg','اختيار المتغير والمخزون','Variant and stock picker'],['karam-paste.jpg','اللصق الذكي لبيانات المستلم','Smart paste of customer data',1],['karam-order.jpg','تفاصيل الطلب وبوليصة الشحن','Order details and waybill'],['karam-campaign.jpg','حملة تخفيضات','Discount campaign'],['karam-reports.jpg','التقارير','Reports'],['karam-cart.jpg','سلة التسوق والتوصيل حسب المدينة','Cart with delivery by city']]},
+ {id:'balkhair',ar:'نظام بالخير المتكامل (ERP)',en:'Balkhair Integrated System (ERP)',
+  lar:'نظام إدارة متكامل يجمع المبيعات والمشتريات والمخازن والتوصيل والتقارير المالية في مكان واحد، ويعمل على الحاسوب والتابلت والجوال.',
+  len:'An integrated management system that brings sales, purchasing, warehouses, delivery and financial reports into one place, on desktop, tablet and phone.',
+  rar:'بنيته وحدي',ren:'Built by me',
+  stack:['React','Node.js','Express','REST API'],
+  far:['نقطة بيع وطلبات مبيعات وقاعدة عملاء','طلبات شراء من الموردين مع تسعير وكميات موحدة لكل المتغيرات بضغطة واحدة، ثم استلام الطلبات','إدارة الأصناف والفئات وأكثر من مخزن','خدمات التوصيل: المناديب ومزودو الخدمة وتتبع عمليات التوصيل','تقارير المخزون والمبيعات ومنخفض المخزون والمصروفات والأرباح','لوحة متابعة لحظية مع حالة المزامنة، وتصميم متجاوب بالكامل'],
+  fen:['POS, sales orders and customer base','Supplier purchase orders with one-click bulk price and quantity for all variants, then goods receipt','Items, categories and multiple warehouses','Delivery: drivers, service providers and delivery tracking','Inventory, sales, low-stock, expense and profit reports','Live overview with sync status; fully responsive'],
+  img:[['balkhair-laptop.jpg','لوحة المتابعة','Overview dashboard'],['balkhair-purchase.jpg','إنشاء طلب شراء بالمتغيرات','Purchase order with variants',1],['balkhair-dashboard.jpg','العرض على التابلت','Tablet view',1],['balkhair-mobile.jpg','العرض على الجوال','Phone view',1]]},
+ {id:'assas',ar:'ASSAS: إدارة مصروفات المشاريع العقارية',en:'ASSAS: construction project expense tracking',
+  lar:'منصة SaaS يتابع بها صاحب المشروع كل دينار يُصرف على البناء: مشتريات الموردين، وأجور العمال، وباقي المصروفات، مع فترة تجريبية مجانية.',
+  len:'A SaaS platform that lets property owners track every dinar spent on a build: supplier purchases, labour and other costs, with a free trial.',
+  rar:'بنيتها وحدي',ren:'Built by me',
+  stack:['React','Node.js','Express','SaaS'],
+  far:['تسجيل المصروف حسب نوعه: شراء من مورد، أو مصاريف عمال، أو مصروف آخر','الدفع بحساب أي عضو في المشروع مع توثيق من أدخل القيد','رفع صورة الفاتورة من الجوال (JPG وPNG وHEIC)','إدارة الموردين والعمال وأعضاء المشروع وإعداداته','ملخص الصرف لكل مشروع وتقارير الميزانية'],
+  fen:['Log expenses by type: supplier purchase, labour or other','Pay on behalf of any project member, with an audit of who entered it','Upload invoice photos from the phone (JPG, PNG, HEIC)','Manage suppliers, workers, members and project settings','Spending summary and budget reports per project'],
+  img:[['assas-promo.jpg','صفحة المنتج','Product visual'],['assas-expense.jpg','تسجيل مصروف','Logging an expense']]},
+ {id:'trainer',ar:'منصة إدارة التدريب: تطبيق المدرب',en:'Training platform: trainer app',
+  lar:'واجهة المدربين في منصة إدارة التدريب والتعليم الإلكتروني، مصممة للجوال أولاً، لإدارة الكورسات الحضورية والأونلاين والمناهج والاختبارات.',
+  len:'The trainer side of a training and e‑learning platform, mobile first, for managing in-person and online courses, curricula and exams.',
+  rar:'الواجهة الأمامية وحدي، والخدمات الخلفية مع الفريق (ضمن عملي في المستشار الرقمي)',ren:'Frontend by me, backend with the team (at Almustashar Digital)',
+  stack:['React','Node.js','Express','Mobile‑first'],
+  far:['لوحة للمدرب بعدد الكورسات والمجموعات والطلاب ومحاولات الاختبار','كورسات حضورية وأونلاين مع البحث والتصفية حسب المستوى','منهج دراسي مقسم حسب الأيام مع تتبع المتبقي','إضافة نقاط "ماذا ستتعلم" لكل كورس','امتحان نهائي يسحب أسئلة لم تظهر للطالب من اختبارات الأيام، مع درجة نجاح','إدارة الملف الشخصي للمدرب'],
+  fen:['Trainer dashboard: courses, groups, students and quiz attempts','In-person and online courses with search and level filters','Day-by-day curriculum with remaining-days tracking','“What you will learn” points per course','Final exam drawn from daily quiz questions each student has not seen, with a pass mark','Trainer profile management'],
+  img:[['trainer-home.jpg','الرئيسية','Home',1],['trainer-courses.jpg','الكورسات الحضورية','In-person courses',1],['trainer-curriculum.jpg','المنهج حسب الأيام','Curriculum by day',1],['trainer-exam.jpg','الامتحان النهائي','Final exam',1],['trainer-point.jpg','إضافة نقطة تعلم','Add a learning point',1]]}
+];
+const S=[
+ ['الواجهات الأمامية','Frontend',['React.js','Vue.js','JavaScript','HTML5','CSS3','Tailwind CSS','Laravel Blade']],
+ ['الخدمات الخلفية','Backend',['Node.js','Express.js','PHP','Laravel','REST APIs','Auth & Validation','MVC','Sequelize']],
+ ['قواعد البيانات','Databases',['MySQL','Relational design','Data modeling']],
+ ['النشر و DevOps','DevOps',['Git','GitHub','CI/CD','Web hosting','Server config']],
+ ['أنظمة المؤسسات','Enterprise',['ERPNext','Business analysis','System architecture','Flutter (basic)']],
+ ['الأدوات والتعاون','Tools',['Postman','Jira','Slack','VS Code','Agile']]
+];
+const B=(a,e)=>`<span lang="ar">${a}</span><span lang="en">${e}</span>`;
+document.getElementById('list').innerHTML=P.map((p,i)=>`
+<article class="proj" id="${p.id}">
+ <div>
+  <div class="num"><span class="dot"></span>${B('مشروع '+(i+1),'Project '+(i+1))}</div>
+  <h3>${B(p.ar,p.en)}</h3>
+  <p class="lead">${B(p.lar,p.len)}</p>
+  <div class="meta"><div><b>${B('دوري:','My role:')}</b>${B(p.rar,p.ren)}</div><div>${p.stack.map(s=>`<span class="pill">${s}</span>`).join('')}</div></div>
+  <ul class="feat" lang="ar">${p.far.map(f=>`<li>${f}</li>`).join('')}</ul>
+  <ul class="feat" lang="en">${p.fen.map(f=>`<li>${f}</li>`).join('')}</ul>
+ </div>
+ <div class="gal">
+  <div class="track">${p.img.map(m=>`<figure class="shot${m[3]?' tall':''}"><img loading="lazy" src="img/${m[0]}" alt="${m[2]}"><figcaption>${B(m[1],m[2])}</figcaption></figure>`).join('')}</div>
+  <div class="navs"><button type="button" class="p" aria-label="Previous">‹</button><button type="button" class="n" aria-label="Next">›</button></div>
+ </div>
+</article>`).join('');
+document.getElementById('skl').innerHTML=S.map(s=>`<div class="sk"><h3>${B(s[0],s[1])}</h3><div class="pills">${s[2].map(x=>`<span class="pill">${x}</span>`).join('')}</div></div>`).join('');
+
+const root=document.documentElement,btn=document.getElementById('lang');
+function setLang(l){root.lang=l;root.dir=l==='ar'?'rtl':'ltr';btn.textContent=l==='ar'?'English':'العربية';document.title=l==='ar'?'طاهر بالخير | Full Stack':'Taher Belkhair | Full Stack';document.querySelectorAll('.navs .p').forEach(b=>b.textContent=l==='ar'?'›':'‹');document.querySelectorAll('.navs .n').forEach(b=>b.textContent=l==='ar'?'‹':'›');try{localStorage.setItem('lang',l)}catch(e){}}
+let saved='ar';try{saved=localStorage.getItem('lang')||'ar'}catch(e){}
+setLang(saved);
+btn.addEventListener('click',()=>setLang(root.lang==='ar'?'en':'ar'));
+
+document.querySelectorAll('.gal').forEach(g=>{
+  const t=g.querySelector('.track');
+  const go=d=>{const w=t.querySelector('.shot').offsetWidth+14;const rtl=getComputedStyle(t).direction==='rtl';t.scrollBy({left:(rtl?-d:d)*w,behavior:'smooth'})};
+  g.querySelector('.n').addEventListener('click',()=>go(1));
+  g.querySelector('.p').addEventListener('click',()=>go(-1));
+  t.tabIndex=0;t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(root.dir==='rtl'?-1:1);e.preventDefault()}if(e.key==='ArrowLeft'){go(root.dir==='rtl'?1:-1);e.preventDefault()}});
+});
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
+document.addEventListener('click',e=>{const f=e.target.closest('.shot');if(f){lbi.src=f.querySelector('img').src;lb.classList.add('on')}});
+const close=()=>lb.classList.remove('on');
+document.getElementById('lbx').addEventListener('click',close);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{const old=b.innerHTML;try{await navigator.clipboard.writeText(b.dataset.v);b.textContent=root.lang==='ar'?'تم النسخ':'Copied'}catch(e){b.textContent=root.lang==='ar'?'انسخ يدوياً':'Copy manually'}setTimeout(()=>b.innerHTML=old,1600)}));
+}
+</script>
+</body>
+</html>
